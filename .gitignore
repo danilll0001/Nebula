@@ -1,0 +1,15 @@
+# Live-Build working directories
+chroot/
+binary/
+cache/
+live-build/
+.stage/
+.lock*
+
+# ISO Images
+*.iso
+*.img
+
+# Logs
+*.log
+build.log

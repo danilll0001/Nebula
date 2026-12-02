@@ -1,0 +1,8 @@
+- Nebula OS ist eine eigene Linux-Distribution auf Basis der aktuellen stabilen Debian-Version, gebaut mit live-build. Ergebnis ist eine ISO-Datei, die sich wie ein echtes, fertiges Betriebssystem anfühlt.
+- Zielhardware: schwache, alte PCs. Läuft ab 512 MB RAM (knapp), empfohlen 1 bis 2 GB, 64-Bit. Testgerät: Acer Aspire 5253G (AMD E-450, 4 GB RAM, altes BIOS). Die ISO muss im BIOS-Modus booten (syslinux, iso-hybrid), UEFI (grub-efi) zusätzlich, wenn es wenig Aufwand ist.
+- Desktop: XFCE, schlank, ohne Compositing-Effekte, nur nötige Dienste, zram aktiv. Ziel: möglichst wenig RAM im Leerlauf.
+- Deutsch, deutsche Tastatur, Zeitzone Europe/Berlin.
+- Design: dunkel mit lila/blauen Akzenten (Nebula-Look), eigenes Logo (Sternennebel-Wirbel plus Schriftzug "Nebula OS"), einheitlich in Bootmenü, Bootanimation, Login, Desktop und Installer.
+- ISO möglichst unter 2 GB.
+- Abschnitte: 1 Fundament, 2 Logo und Boot-Design, 3 Login und Desktop-Design, 4 Programme, Installer und Willkommen, 5 Optimierung, Test und fertige ISO.
+- Arbeitsregeln: Sparsam mit Anfragen sein, Befehle in Skripten bündeln, nur bei wichtigen Entscheidungen nachfragen, kurz auf Deutsch erklären. Nach jedem Abschnitt FORTSCHRITT.md aktualisieren, "Abschnitt X fertig" sagen und stoppen.

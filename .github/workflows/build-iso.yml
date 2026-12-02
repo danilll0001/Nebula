@@ -1,0 +1,40 @@
+name: Build Nebula OS ISO
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap syslinux syslinux-common syslinux-utils xorriso mtools squashfs-tools librsvg2-bin imagemagick
+
+      - name: Run build script
+        run: |
+          chmod +x build/build-all.sh
+          ./build/build-all.sh
+
+      - name: Generate SHA256 checksum
+        run: |
+          cd /tmp/nebula-live-build || cd live-build
+          sha256sum *.iso > nebula-os.iso.sha256 || true
+          cp *.iso /workspaces/Nebula/ || true
+
+      - name: Upload ISO Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nebula-os-iso
+          path: |
+            *.iso
+            *.sha256
+            /tmp/nebula-live-build/*.iso
+            /tmp/nebula-live-build/*.sha256
+          retention-days: 7
