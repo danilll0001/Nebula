@@ -2,6 +2,33 @@
 set -e
 cd "$(dirname "$0")"
 
+# Temporarily mock /etc/os-release if running on Ubuntu so live-build uses Debian keyring logic
+if [ -f /etc/os-release ] && grep -q "ID=ubuntu" /etc/os-release; then
+    echo "=== Mocking host os-release as Debian ==="
+    sudo cp /etc/os-release /etc/os-release.bak
+    sudo tee /etc/os-release > /dev/null << 'EOF'
+NAME="Debian GNU/Linux"
+VERSION="12 (bookworm)"
+ID=debian
+VERSION_ID="12"
+VERSION_CODENAME=bookworm
+PLATFORM_ID="platform:de12"
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+ANSI_COLOR="1~33"
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+EOF
+fi
+
+cleanup() {
+    if [ -f /etc/os-release.bak ]; then
+        echo "=== Restoring original os-release ==="
+        sudo mv /etc/os-release.bak /etc/os-release
+    fi
+}
+trap cleanup EXIT
+
 echo "=== Cleaning previous build ==="
 sudo lb clean --purge
 
