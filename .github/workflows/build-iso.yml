@@ -13,6 +13,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Enable universe repository
+        run: sudo add-apt-repository universe
+
       - name: Install dependencies
         run: |
           sudo apt-get update
