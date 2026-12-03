@@ -10,7 +10,7 @@ sudo lb config \
     --distribution bookworm \
     --architectures amd64 \
     --binary-images iso-hybrid \
-    --bootloaders syslinux \
+    --bootloader syslinux \
     --archive-areas "main contrib non-free non-free-firmware" \
     --iso-volume "Nebula OS" \
     --iso-publisher "Nebula OS" \
