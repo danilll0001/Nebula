@@ -1,13 +1,12 @@
 name: Build Nebula OS ISO
 
 on:
-  push:
-    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
-  build-iso:
+  build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -15,26 +14,55 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y live-build debootstrap syslinux syslinux-common syslinux-utils xorriso mtools squashfs-tools librsvg2-bin imagemagick
+          sudo apt-get install -y \
+            live-build \
+            debootstrap \
+            syslinux \
+            syslinux-utils \
+            isolinux \
+            xorriso \
+            squashfs-tools \
+            mtools \
+            dosfstools \
+            ca-certificates \
+            gnupg \
+            debian-archive-keyring
 
       - name: Run build script
         run: |
-          chmod +x build/build-all.sh
-          ./build/build-all.sh
+          cd nebula-os
+          sudo ./build.sh
 
-      - name: Generate SHA256 checksum
+      - name: Generate SHA256 checksum on success
+        if: success()
         run: |
-          cd /tmp/nebula-live-build || cd live-build
-          sha256sum *.iso > nebula-os.iso.sha256 || true
-          cp *.iso ./ || true
+          sha256sum nebula-os.iso > nebula-os.iso.sha256
+          cat nebula-os.iso.sha256
 
       - name: Upload ISO Artifact
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: nebula-os-iso
           path: |
-            *.iso
-            *.sha256
-            /tmp/nebula-live-build/*.iso
-            /tmp/nebula-live-build/*.sha256
+            nebula-os.iso
+            nebula-os.iso.sha256
+          retention-days: 7
+
+      - name: Show log on failure
+        if: failure()
+        run: |
+          if [ -f nebula-os/build.log ]; then
+            echo "=== LAST 200 LINES OF BUILD LOG ==="
+            tail -n 200 nebula-os/build.log
+          else
+            echo "Build log not found."
+          fi
+
+      - name: Upload Log Artifact on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: nebula-os/build.log
           retention-days: 7

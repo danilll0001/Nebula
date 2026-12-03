@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+export DEBIAN_FRONTEND=noninteractive
+
+echo "de_DE.UTF-8 UTF-8" >> /etc/locale.gen
+locale-gen de_DE.UTF-8
+update-locale LANG=de_DE.UTF-8
+
+ln -sf /usr/share/zoneinfo/Europe/Berlin /etc/localtime
+echo "Europe/Berlin" > /etc/timezone
+dpkg-reconfigure --frontend noninteractive tzdata
+
+cat << 'EOF' > /etc/default/keyboard
+XKBMODEL="pc105"
+XKBLAYOUT="de"
+XKBVARIANT=""
+XKBOPTIONS=""
+BACKEND="ckbcomp"
+EOF
+dpkg-reconfigure --frontend noninteractive keyboard-configuration
