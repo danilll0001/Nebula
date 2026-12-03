@@ -63,7 +63,7 @@ nano
 EOF
 
 mkdir -p config/includes.chroot/usr/share/nebula/branding
-cp -r "$REPO_DIR/nebula-os/branding/"* config/includes.chroot/usr/share/nebula/branding/
+cp -r "$REPO_DIR/nebula-os/branding/." config/includes.chroot/usr/share/nebula/branding/
 
 cp "$REPO_DIR/live-build/config/hooks/normal/"* config/hooks/normal/ 2>/dev/null || true
 cp "$REPO_DIR/live-build/config/hooks/binary/"* config/hooks/binary/ 2>/dev/null || true
