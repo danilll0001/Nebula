@@ -26,7 +26,7 @@ jobs:
         run: |
           cd /tmp/nebula-live-build || cd live-build
           sha256sum *.iso > nebula-os.iso.sha256 || true
-          cp *.iso /workspaces/Nebula/ || true
+          cp *.iso ./ || true
 
       - name: Upload ISO Artifact
         uses: actions/upload-artifact@v4

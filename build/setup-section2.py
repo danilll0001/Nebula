@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-os_path = "/workspaces/Nebula/live-build"
 import os
 import shutil
+
+repo_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os_path = os.path.join(repo_dir, "live-build")
 
 config_hooks_normal = os.path.join(os_path, "config/hooks/normal")
 config_hooks_binary = os.path.join(os_path, "config/hooks/binary")
@@ -14,7 +16,7 @@ os.makedirs(config_includes_chroot, exist_ok=True)
 # 1. Copiere Branding in das Chroot /usr/share/nebula-branding oder ähnlich
 branding_target = os.path.join(config_includes_chroot, "usr/share/nebula/branding")
 os.makedirs(branding_target, exist_ok=True)
-src_branding = "/workspaces/Nebula/nebula-os/branding"
+src_branding = os.path.join(repo_dir, "nebula-os", "branding")
 for f in os.listdir(src_branding):
     shutil.copy(os.path.join(src_branding, f), os.path.join(branding_target, f))
 

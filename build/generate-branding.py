@@ -2,7 +2,8 @@
 import os
 import subprocess
 
-branding_dir = "/workspaces/Nebula/nebula-os/branding"
+repo_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+branding_dir = os.path.join(repo_dir, "nebula-os", "branding")
 os.makedirs(branding_dir, exist_ok=True)
 
 # 1. Logo SVG (Sternennebel-Wirbel mit Lila/Blau und Schriftzug "Nebula OS")

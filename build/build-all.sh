@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
+REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD_DIR="/tmp/nebula-live-build"
 sudo rm -rf "$BUILD_DIR"
 mkdir -p "$BUILD_DIR"
@@ -62,10 +63,10 @@ nano
 EOF
 
 mkdir -p config/includes.chroot/usr/share/nebula/branding
-cp -r /workspaces/Nebula/nebula-os/branding/* config/includes.chroot/usr/share/nebula/branding/
+cp -r "$REPO_DIR/nebula-os/branding/"* config/includes.chroot/usr/share/nebula/branding/
 
-cp /workspaces/Nebula/live-build/config/hooks/normal/* config/hooks/normal/ 2>/dev/null || true
-cp /workspaces/Nebula/live-build/config/hooks/binary/* config/hooks/binary/ 2>/dev/null || true
+cp "$REPO_DIR/live-build/config/hooks/normal/"* config/hooks/normal/ 2>/dev/null || true
+cp "$REPO_DIR/live-build/config/hooks/binary/"* config/hooks/binary/ 2>/dev/null || true
 
 echo "=== Schritt 3: ISO bauen mit live-build (Protokoll in /tmp/build.log) ==="
 if sudo lb build > /tmp/build.log 2>&1; then
@@ -78,5 +79,5 @@ else
 fi
 
 echo "=== Schritt 4: ISO ins Workspace kopieren ==="
-cp *.iso /workspaces/Nebula/ || true
-ls -lh /workspaces/Nebula/*.iso || true
+cp *.iso "$REPO_DIR/" || true
+ls -lh "$REPO_DIR/"*.iso || true
