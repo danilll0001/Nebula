@@ -13,31 +13,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Enable universe repository
-        run: sudo add-apt-repository universe
-
-      - name: Install dependencies
+      - name: Run build in Debian Bookworm container
         run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            live-build \
-            debootstrap \
-            syslinux \
-            syslinux-utils \
-            isolinux \
-            xorriso \
-            squashfs-tools \
-            mtools \
-            dosfstools \
-            ca-certificates \
-            gnupg \
-            debian-archive-keyring \
-            ubuntu-keyring
-
-      - name: Run build script
-        run: |
-          cd nebula-os
-          sudo ./build.sh
+          docker run --privileged --rm -v $PWD:/work -w /work debian:bookworm bash nebula-os/container-build.sh
 
       - name: Generate SHA256 checksum on success
         if: success()
