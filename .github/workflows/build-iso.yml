@@ -28,7 +28,8 @@ jobs:
             dosfstools \
             ca-certificates \
             gnupg \
-            debian-archive-keyring
+            debian-archive-keyring \
+            ubuntu-keyring
 
       - name: Run build script
         run: |
