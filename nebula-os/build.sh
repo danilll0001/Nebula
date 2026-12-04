@@ -11,20 +11,18 @@ lb config \
     --architectures amd64 \
     --binary-images iso-hybrid \
     --bootloader syslinux \
-    --grub-efi-bootloader grub-efi \
     --archive-areas "main contrib non-free non-free-firmware" \
     --iso-volume "Nebula OS" \
     --iso-publisher "Nebula OS" \
     --iso-application "Nebula OS" \
-    --hostname nebula \
-    --username nebula \
     --parent-mirror-bootstrap "http://deb.debian.org/debian/" \
     --parent-mirror-chroot "http://deb.debian.org/debian/" \
     --mirror-bootstrap "http://deb.debian.org/debian/" \
     --mirror-chroot "http://deb.debian.org/debian/" \
     --mirror-binary "http://deb.debian.org/debian/" \
     --chroot-filesystem squashfs \
-    --compression zstd
+    --compression zstd \
+    --bootappend-live "boot=live components locales=de_DE.UTF-8 keyboard-layouts=de hostname=nebula username=nebula"
 
 echo "=== Starting lb build ==="
 lb build 2>&1 | tee build.log
