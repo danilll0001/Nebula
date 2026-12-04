@@ -1,9 +1,8 @@
-# Fortschritt von Nebula OS
+# Nebula OS Fortschritt
 
-- [x] **Aufräumen & Minimaler Test-ISO Bau (Schritt 1-3):** Alte Ordner `build/` und `live-build/` gelöscht, minimale live-build Konfiguration in `nebula-os/` erstellt.
-- [x] **Fehlerbehebung Paketliste:** Unbekanntes Firmware-Paket aus `nebula.list.chroot` entfernt, um den minimalen Test-ISO Bau reibungslos durchlaufen zu lassen.
-- [ ] **Abschnitt 1: Fundament & Branding**
-- [ ] **Abschnitt 2: Logo und Boot-Design**
-- [ ] **Abschnitt 3: Login und Desktop-Design**
-- [ ] **Abschnitt 4: Programme, Installer und Willkommen**
-- [ ] **Abschnitt 5: Optimierung, Test und fertige ISO**
+- [x] Stufe 0: Test-ISO gebaut (Basis-Funktionalität bestätigt)
+- [ ] Stufe 1: Basis (trixie, Firmware, Tempo, Sicherheit, Chromium, Grundprogramme, BIOS+UEFI)
+- [ ] Stufe 2: Branding und Boot (Logo, Wallpaper, Bootmenü, Plymouth, LightDM, os-release)
+- [ ] Stufe 3: macOS-Look (Leiste, Dock, Theme, Icons, Schrift, Suche, Einstellungen, Über-Fenster, Performance-Modus)
+- [ ] Stufe 4: Setup (Calamares-Branding, Willkommensfenster, Live-Starter, "Made by Danilll")
+- [ ] Stufe 5: Feinschliff (Größe, RAM, Aufräumen, ANLEITUNG.md)

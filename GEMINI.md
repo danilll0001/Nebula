@@ -1,8 +1,22 @@
-- Nebula OS ist eine eigene Linux-Distribution auf Basis der aktuellen stabilen Debian-Version, gebaut mit live-build. Ergebnis ist eine ISO-Datei, die sich wie ein echtes, fertiges Betriebssystem anfühlt.
-- Zielhardware: schwache, alte PCs. Läuft ab 512 MB RAM (knapp), empfohlen 1 bis 2 GB, 64-Bit. Testgerät: Acer Aspire 5253G (AMD E-450, 4 GB RAM, altes BIOS). Die ISO muss im BIOS-Modus booten (syslinux, iso-hybrid), UEFI (grub-efi) zusätzlich, wenn es wenig Aufwand ist.
-- Desktop: XFCE, schlank, ohne Compositing-Effekte, nur nötige Dienste, zram aktiv. Ziel: möglichst wenig RAM im Leerlauf.
-- Deutsch, deutsche Tastatur, Zeitzone Europe/Berlin.
-- Design: dunkel mit lila/blauen Akzenten (Nebula-Look), eigenes Logo (Sternennebel-Wirbel plus Schriftzug "Nebula OS"), einheitlich in Bootmenü, Bootanimation, Login, Desktop und Installer.
-- ISO möglichst unter 2 GB.
-- Abschnitte: 1 Fundament, 2 Logo und Boot-Design, 3 Login und Desktop-Design, 4 Programme, Installer und Willkommen, 5 Optimierung, Test und fertige ISO.
-- Arbeitsregeln: Sparsam mit Anfragen sein, Befehle in Skripten bündeln, nur bei wichtigen Entscheidungen nachfragen, kurz auf Deutsch erklären. Nach jedem Abschnitt FORTSCHRITT.md aktualisieren, "Abschnitt X fertig" sagen und stoppen.
+GESAMTPLAN NEBULA OS
+Ziel: schnelles, sauberes, schönes Desktop-System, das sich wie ein echtes Betriebssystem anfühlt. Basis: Debian 13 "trixie", amd64, live-build (Container auf debian:trixie umstellen; scheitert das dreimal, vorübergehend bookworm und notieren). Zielgerät: Acer Aspire 5253G (AMD E-450, 4 GB RAM, altes BIOS). Mindestens 2 GB RAM, empfohlen 4 GB. Autor: Danilll. Name überall "Nebula OS". Ziele: ISO unter ca. 3 GB, RAM im Leerlauf unter ca. 600 MB.
+- Boot: iso-hybrid mit BIOS (syslinux) und UEFI (grub-efi). Bricht UEFI den Bau zweimal, nur BIOS und notieren. squashfs mit zstd statt xz, falls live-build das kann (schnellerer Start).
+- Hardware: non-free-firmware (firmware-linux, firmware-amd-graphics, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-iwlwifi, firmware-misc-nonfree, bluez-firmware), amd64-microcode, PipeWire, Bluetooth (blueman), Touchpad, Energie (TLP), Helligkeits- und Lautstärketasten.
+- Tempo: zram (zstd, 50 % RAM), earlyoom, noatime, unnötige Dienste aus (cups-browsed, avahi-daemon, ModemManager u. ä.), kein Snap, Doku und Fremdsprachen außer Deutsch und Englisch entfernen.
+- Sicherheit: ufw an (eingehend gesperrt), unattended-upgrades für Sicherheitsupdates, Benutzer mit sudo, kein Root-Login.
+- Browser: Chromium (Debian-Paket, mit chromium-l10n) statt Firefox. Supermium gibt es nur für Windows. Datensparsame Voreinstellungen per Policy-Datei in /etc/chromium/policies/managed/.
+- Programme: Thunar, xfce4-terminal, Mousepad, Ristretto, VLC, xarchiver, Screenshot-Tool, atril (PDF), Systemmonitor, Synaptic, LibreOffice Writer/Calc/Impress (gtk3, deutsch, ohne Hilfe), Drucken (cups), Flatpak mit Flathub-Quelle. Keine Spiele. Wird die ISO größer als ca. 3 GB, streiche zuerst LibreOffice.
+- Look (macOS-Stil, dunkel, lila/blau): oben eine schlanke Leiste (links Nebula-Menü mit Logo und Suche, Fenstertitel der aktiven App falls ein Plugin verfügbar ist, rechts Netzwerk, Lautstärke, Akku, Bluetooth, Uhr). Unten ein zentriertes Dock mit Plank (Dateien, Chromium, Terminal, Einstellungen, Papierkorb; Symbole vergrößern sich nur dezent). Fensterknöpfe links wie bei macOS, abgerundete Ecken. WhiteSur-Theme (dunkel) und passende Icons per git clone beim Bau, mit Rückfall auf Arc-Dark und Papirus-Dark. Schrift Inter. Super+Leertaste öffnet die Suche (xfce4-appfinder). Compositing nur dezent, dazu ein Starter "Nebula Performance-Modus", der Effekte abschaltet.
+- Einstellungen: Starter "Nebula Einstellungen" im Dock (öffnet die XFCE-Einstellungen im Nebula-Look: Darstellung, WLAN, Anzeige, Ton, Tastatur, Energie, Benutzer, Updates). Fenster "Über Nebula OS" (yad): Logo, Version, Hardware, RAM-Nutzung und "Made by Danilll".
+- Branding: Logo (Sternennebel-Wirbel lila/blau plus Schriftzug, SVG und PNG, liegt falls vorhanden in nebula-os/branding/), Wallpaper, Bootmenü mit Logo und deutschen Einträgen (starten, abgesicherter Modus, wenig RAM, installieren), Plymouth-Bootanimation, LightDM mit dunklem Login und Logo, /etc/os-release, Hostname "nebula".
+- Setup: Calamares-Installer mit Nebula-Branding. Ablauf: Willkommen, Sprache, Ort, Tastatur, Festplatte, Benutzer, Zusammenfassung, Installation (zeigt klar an, was gerade passiert, plus Slideshow mit 4 deutschen Folien), Fertig-Seite mit "Made by Danilll". Beim ersten Start des installierten Systems ein Willkommensfenster (yad): Begrüßung, WLAN, Dunkel/Hell, Updates; startet nur einmal. Live-Modus: automatische Anmeldung und Starter "Nebula installieren".
+- Sprache: Deutsch, deutsche Tastatur, Zeitzone Europe/Berlin.
+
+STUFEN:
+1 Basis: trixie, Firmware, Tempo, Sicherheit, Chromium, Grundprogramme, BIOS+UEFI. Noch KEIN Design.
+2 Branding und Boot: Logo, Wallpaper, Bootmenü, Plymouth, LightDM, os-release.
+3 macOS-Look: Leiste, Dock, Theme, Icons, Schrift, Suche, Einstellungen, Über-Fenster, Performance-Modus.
+4 Setup: Calamares-Branding, Willkommensfenster, Live-Starter, alle "Made by Danilll"-Stellen.
+5 Feinschliff: Größe und RAM prüfen, aufräumen, ANLEITUNG.md.
+
+ARBEITSREGELN: Baue nur über den Workflow. Prüfe den Status nie mit "gh run watch", sondern mit "sleep 120 && gh run list --limit 1". Bei Fehler: "gh run view --log-failed | tail -n 60", Ursache in einem Satz nennen, beheben, neu starten. Nie raten. Scheitert derselbe Fehler dreimal, stoppe und zeig ihn mir. Gib immer nur die letzten 30 Zeilen aus. Gib im Workflow vor dem Bau Platz auf dem Runner frei (z. B. dotnet, android, ghc entfernen) und setze retention-days auf 3. Suche nirgends nach .iso-Dateien, live-build lädt alles selbst.
