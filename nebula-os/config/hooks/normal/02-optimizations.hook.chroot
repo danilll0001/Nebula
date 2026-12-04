@@ -1,0 +1,56 @@
+#!/bin/sh
+set -e
+
+echo "=== Configuring zram-tools ==="
+cat << 'EOF' > /etc/default/zramswap
+# Compression algorithm
+ALGO=zstd
+# Size of zram device (50% of RAM)
+PERCENT=50
+# Priority
+PRIORITY=100
+EOF
+
+echo "=== Configuring UFW ==="
+ufw default deny incoming
+ufw default allow outgoing
+# Note: ufw enable usually requires a running system, we might need to enable the service
+systemctl enable ufw
+
+echo "=== Disabling unnecessary services ==="
+systemctl disable cups-browsed || true
+systemctl disable avahi-daemon || true
+systemctl disable ModemManager || true
+
+echo "=== Performance: earlyoom ==="
+systemctl enable earlyoom
+
+echo "=== Performance: noatime in fstab ==="
+sed -i 's/errors=remount-ro/errors=remount-ro,noatime/g' /etc/fstab || true
+
+echo "=== Cleaning documentation and extra locales ==="
+# Remove documentation
+rm -rf /usr/share/doc/*
+rm -rf /usr/share/man/*
+rm -rf /usr/share/info/*
+
+# Keep only de and en locales
+find /usr/share/locale -maxdepth 1 -type d ! -name "de" ! -name "de_DE" ! -name "en" ! -name "en_US" ! -name "en_GB" ! -name "locale" -exec rm -rf {} + || true
+
+echo "=== Chromium Policies ==="
+mkdir -p /etc/chromium/policies/managed
+cat << 'EOF' > /etc/chromium/policies/managed/nebula-policy.json
+{
+  "DefaultSearchProviderEnabled": true,
+  "ImportBookmarks": false,
+  "ShowHomeButton": true,
+  "BookmarkBarEnabled": true,
+  "SyncDisabled": true,
+  "PasswordManagerEnabled": false,
+  "SpellcheckEnabled": true,
+  "SpellcheckLanguage": ["de", "en-US"],
+  "PrivacySandboxAdTopicsEnabled": false,
+  "PrivacySandboxSiteEnabledAdsEnabled": false,
+  "PrivacySandboxAdMeasurementEnabled": false
+}
+EOF

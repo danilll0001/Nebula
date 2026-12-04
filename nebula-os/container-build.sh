@@ -16,6 +16,8 @@ apt-get install -y \
     squashfs-tools \
     mtools \
     dosfstools \
+    grub-efi-amd64-bin \
+    grub-common \
     ca-certificates \
     debian-archive-keyring
 

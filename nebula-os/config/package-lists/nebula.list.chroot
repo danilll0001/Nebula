@@ -1,8 +1,84 @@
+# Core Live System
+live-boot
+live-config
+live-config-systemd
+
+# Desktop Environment (XFCE Minimal)
 xfce4
+xfce4-terminal
 lightdm
-network-manager
-firefox-esr
+network-manager-gnome
+xfce4-power-manager
+xfce4-settings
+xfce4-appfinder
+xfce4-panel
+xfdesktop4
+thunar
+thunar-archive-plugin
+thunar-volman
+
+# Graphics & Sound
+pipewire
+pipewire-audio-client-libraries
+wireplumber
+pavucontrol-qt
+
+# Hardware & Firmware
+firmware-linux
+firmware-amd-graphics
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-iwlwifi
+firmware-misc-nonfree
+bluez-firmware
+amd64-microcode
+intel-microcode
+tlp
+blueman
+xserver-xorg-video-all
+xserver-xorg-input-all
+
+# Performance & Security
+zram-tools
+earlyoom
+ufw
+unattended-upgrades
+sudo
+
+# Browser
+chromium
+chromium-l10n
+
+# Basic Applications
+mousepad
+ristretto
+vlc
+xarchiver
+xfce4-screenshooter
+atril
+xfce4-taskmanager
+synaptic
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-l10n-de
+cups
+flatpak
+
+# System Tools
 locales
 keyboard-configuration
 console-setup
-sudo
+apt-utils
+curl
+wget
+git
+pciutils
+usbutils
+
+# UEFI/BIOS Boot
+grub-efi-amd64-bin
+grub-pc-bin
+dosfstools
+mtools

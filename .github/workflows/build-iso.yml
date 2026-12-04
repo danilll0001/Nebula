@@ -13,9 +13,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run build in Debian Bookworm container
+      - name: Free disk space
         run: |
-          docker run --privileged --rm -v $PWD:/work -w /work debian:bookworm bash nebula-os/container-build.sh
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /usr/local/lib/android
+          sudo rm -rf /opt/ghc
+          sudo rm -rf "/usr/local/share/boost"
+          sudo rm -rf "$AGENT_TOOLSDIRECTORY"
+
+      - name: Run build in Debian Trixie container
+        run: |
+          docker run --privileged --rm -v $PWD:/work -w /work debian:trixie bash nebula-os/container-build.sh
 
       - name: Generate SHA256 checksum on success
         if: success()
@@ -31,7 +39,7 @@ jobs:
           path: |
             nebula-os.iso
             nebula-os.iso.sha256
-          retention-days: 7
+          retention-days: 3
 
       - name: Show log on failure
         if: failure()
@@ -49,4 +57,4 @@ jobs:
         with:
           name: build-log
           path: nebula-os/build.log
-          retention-days: 7
+          retention-days: 3
