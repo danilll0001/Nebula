@@ -12,11 +12,36 @@ Ziel: schnelles, sauberes, schönes Desktop-System, das sich wie ein echtes Betr
 - Setup: Calamares-Installer mit Nebula-Branding. Ablauf: Willkommen, Sprache, Ort, Tastatur, Festplatte, Benutzer, Zusammenfassung, Installation (zeigt klar an, was gerade passiert, plus Slideshow mit 4 deutschen Folien), Fertig-Seite mit "Made by Danilll". Beim ersten Start des installierten Systems ein Willkommensfenster (yad): Begrüßung, WLAN, Dunkel/Hell, Updates; startet nur einmal. Live-Modus: automatische Anmeldung und Starter "Nebula installieren".
 - Sprache: Deutsch, deutsche Tastatur, Zeitzone Europe/Berlin.
 
+NEBULA EINSTELLUNGEN (Alltagstauglichkeit)
+Prinzip: Denk wie jemand, der das System jeden Tag nutzt. Fast jede Funktion ist ein Schalter (an/aus) oder eine Auswahl, nichts ist fest verdrahtet, und jede Seite hat "Auf Standard zurücksetzen". Standardwerte: sicher, gewohnt, schnell. Die App läuft nur auf Anfrage, nie im Hintergrund.
+Technik: App "Nebula Einstellungen" in Python 3 mit GTK3 (python3-gi), Seitenleiste mit Seiten und Suchfeld. Benutzer-Einstellungen über xfconf-query, gsettings oder Dateien in ~/.config. System-Schalter (Firewall, Updates, Dienste, TLP, zram) nur über das Hilfsskript /usr/lib/nebula/nebula-helper mit fester Liste erlaubter Aktionen, per pkexec und polkit (Passwort nötig). Keine freien Befehle, kein NOPASSWD.
+Zusätze:
+1. Schnelleinstellungen: Knopf in der oberen Leiste öffnet ein kleines Fenster mit WLAN, Bluetooth, Flugzeugmodus, Dunkel/Hell, Nachtlicht, Nicht stören, Lautstärke, Helligkeit und Leistungsprofil.
+2. Profile mit einem Klick: "Schnell" (Effekte aus), "Ausgewogen" (Standard), "Schön" (alle Effekte), "Akku sparen".
+3. Layout wählbar: "Nebula" (oben Leiste, unten Dock) oder "Klassisch" (Leiste unten mit Startmenü wie bei Windows), per xfce4-panel-profiles. Auch Nebula-Teile einzeln abschaltbar (Dock, Willkommensfenster, Animationen).
+
+Seiten (MUSS zuerst bauen. KANN nur, wenn die ISO unter ca. 3 GB und der Leerlauf-RAM unter ca. 600 MB bleibt. Offene Punkte in FORTSCHRITT.md notieren):
+- Darstellung (MUSS): Dunkel/Hell, Akzentfarbe, Hintergrundbild, Schriftgröße, Skalierung 100/125/150 %, Fensterknöpfe links/rechts, Desktop-Symbole, Animationen/Transparenz/Schatten. KANN: Zeigergröße.
+- Dock und Leiste (MUSS): Dock an/aus, Position, Größe, Zoom, automatisch ausblenden. Uhr 24h/12h, Datum, Wochentag, Akku in Prozent.
+- Leistung (MUSS): Profil, Effekte aus, zram, earlyoom, Autostart-Programme an/aus, Dienste Bluetooth/Drucken/Avahi, Bootanimation an/aus.
+- Energie (MUSS): Bildschirm aus nach X Minuten, Standby bei Akku/Netz, Deckel zu, automatisch dimmen, Bildschirmsperre.
+- Maus und Tastatur (MUSS): Touchpad (Tippen=Klick, natürliches Scrollen, Zwei-Finger-Scrollen, Tippen beim Schreiben sperren, Geschwindigkeit), Layout DE/EN, Num-Lock beim Start, Tastenwiederholung, Tastenkürzel-Übersicht.
+- Ton (MUSS): Ausgabegerät, Lautstärke, Systemtöne, Startklang.
+- Netzwerk (MUSS): WLAN, Bluetooth, Flugzeugmodus, VPN-Import (OpenVPN/WireGuard), zufällige WLAN-MAC. KANN: sicherer DNS, Hotspot.
+- Sicherheit und Datenschutz (MUSS): Firewall, automatische Sicherheitsupdates, Sperre nach Inaktivität, Gast-Sitzung (Standard aus), Autologin, Chromium-Datenschutz "Normal/Streng". Nebula sammelt keine Daten, das steht dort so.
+- Updates und Aufräumen (MUSS): "Jetzt aktualisieren" mit Fortschritt, "Speicher aufräumen" (erst Vorschau, dann apt clean, Papierkorb, alte Logs). KANN: Systemwiederherstellung mit Timeshift.
+- Anzeige (MUSS): Auflösung, mehrere Bildschirme, Nachtlicht mit Zeitplan (gammastep).
+- Datum und Sprache (MUSS): Zeitzone, automatische Uhrzeit, Sprache, Region.
+- Barrierefreiheit (KANN): große Schrift, hoher Kontrast, großer Zeiger, Lupe, Bildschirmtastatur.
+- Über (MUSS): Logo, Version, Hardware, RAM, Speicher, "Made by Danilll".
+Alltag: Super+Leertaste Suche, Druck-Taste Screenshot (Bereich/Fenster/Bildschirm), Super+L sperrt, Zwischenablage-Verlauf (xfce4-clipman) als Schalter, Nicht stören, Papierkorb im Dock, Schnellzugriff auf Downloads und Dokumente, USB-Sticks automatisch einbinden.
+
 STUFEN:
-1 Basis: trixie, Firmware, Tempo, Sicherheit, Chromium, Grundprogramme, BIOS+UEFI. Noch KEIN Design.
-2 Branding und Boot: Logo, Wallpaper, Bootmenü, Plymouth, LightDM, os-release.
-3 macOS-Look: Leiste, Dock, Theme, Icons, Schrift, Suche, Einstellungen, Über-Fenster, Performance-Modus.
-4 Setup: Calamares-Branding, Willkommensfenster, Live-Starter, alle "Made by Danilll"-Stellen.
-5 Feinschliff: Größe und RAM prüfen, aufräumen, ANLEITUNG.md.
+1 fertig. 2 Branding und Boot (unverändert).
+2b Bausteine ohne Oberfläche: Pakete und Standardkonfiguration für tlp, zram, earlyoom, ufw, unattended-upgrades, gammastep, xfce4-panel-profiles, xfce4-clipman, xfce4-screensaver, numlockx, python3-gi, gir1.2-gtk-3.0, polkit, timeshift (KANN), libinput-Touchpad-Konfiguration, nebula-helper mit polkit-Regel, Standardwerte. Prüfe mit apt-cache, ob jedes Paket in trixie existiert. Fehlt eins, nimm eine Alternative oder lass es weg und notiere es.
+3a macOS-Look (Leiste, Dock, Theme, Icons, Schrift, Suche, Layout-Umschalter).
+3b Nebula Einstellungen (alle MUSS-Seiten, Schnelleinstellungen, Profile, Über-Fenster, Performance-Modus).
+4 Setup: Calamares-Branding, Willkommensfenster (fragt Profil, Layout und die 5 wichtigsten Schalter ab), Festplattenverschlüsselung als Option (Standard aus), "Neben Windows installieren" sichtbar. Für Dual-Boot os-prober installieren und aktivieren, damit Windows im Bootmenü erscheint. Alle "Made by Danilll"-Stellen.
+5 Feinschliff: Jede Seite testen. Jeder Schalter muss funktionieren und sich zurückstellen lassen. KANN-Punkte nachholen, soweit Größe und RAM stimmen. Die App darf im Leerlauf nicht laufen. ANLEITUNG.md.
 
 ARBEITSREGELN: Baue nur über den Workflow. Prüfe den Status nie mit "gh run watch", sondern mit "sleep 120 && gh run list --limit 1". Bei Fehler: "gh run view --log-failed | tail -n 60", Ursache in einem Satz nennen, beheben, neu starten. Nie raten. Scheitert derselbe Fehler dreimal, stoppe und zeig ihn mir. Gib immer nur die letzten 30 Zeilen aus. Gib im Workflow vor dem Bau Platz auf dem Runner frei (z. B. dotnet, android, ghc entfernen) und setze retention-days auf 3. Suche nirgends nach .iso-Dateien, live-build lädt alles selbst.
