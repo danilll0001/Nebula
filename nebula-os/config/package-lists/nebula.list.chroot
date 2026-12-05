@@ -20,6 +20,18 @@ thunar
 thunar-archive-plugin
 thunar-volman
 
+# Stufe 2b Tools & Utilities
+xfce4-panel-profiles
+xfce4-clipman
+xfce4-screensaver
+numlockx
+gammastep
+python3-gi
+gir1.2-gtk-3.0
+polkitd
+policykit-1-gnome
+memtest86+
+
 # Graphics & Sound
 pipewire
 pipewire-audio-client-libraries

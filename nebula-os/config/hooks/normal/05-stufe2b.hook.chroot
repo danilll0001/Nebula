@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+
+echo "=== Stufe 2b Hook: Enabling services and setting permissions ==="
+
+# Make nebula-helper executable
+mkdir -p /usr/lib/nebula
+chmod +x /usr/lib/nebula/nebula-helper || true
+
+# Enable TLP, UFW, Earlyoom, Unattended-upgrades
+systemctl enable tlp || true
+systemctl enable ufw || true
+systemctl enable earlyoom || true
+systemctl enable unattended-upgrades || true
+
+# Numlock on login (lightdm)
+if [ -f /etc/lightdm/lightdm.conf ]; then
+    sed -i '/^\[Seat:\*\]/a greeter-setup-script=/usr/bin/numlockx on' /etc/lightdm/lightdm.conf || true
+fi
