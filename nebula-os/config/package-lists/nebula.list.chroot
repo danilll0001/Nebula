@@ -29,7 +29,6 @@ gammastep
 python3-gi
 gir1.2-gtk-3.0
 polkitd
-policykit-1-gnome
 memtest86+
 
 # Graphics & Sound
