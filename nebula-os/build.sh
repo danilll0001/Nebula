@@ -21,7 +21,7 @@ lb config \
     --mirror-chroot "http://deb.debian.org/debian/" \
     --mirror-binary "http://deb.debian.org/debian/" \
     --chroot-filesystem squashfs \
-    --bootappend-live "boot=live components locales=de_DE.UTF-8 keyboard-layouts=de hostname=nebula username=nebula"
+    --bootappend-live "boot=live components locales=de_DE.UTF-8 keyboard-layouts=de hostname=nebula username=nebula splash quiet"
 
 echo "=== Starting lb build ==="
 lb build 2>&1 | tee build.log

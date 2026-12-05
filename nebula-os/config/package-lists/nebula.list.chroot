@@ -7,6 +7,9 @@ live-config-systemd
 xfce4
 xfce4-terminal
 lightdm
+lightdm-gtk-greeter
+plymouth
+plymouth-themes
 network-manager-gnome
 xfce4-power-manager
 xfce4-settings

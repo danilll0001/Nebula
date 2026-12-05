@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+echo "=== Configuring Plymouth theme ==="
+if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+    plymouth-set-default-theme -R spinner || true
+fi
+
+echo "=== Enabling LightDM ==="
+systemctl enable lightdm || true
